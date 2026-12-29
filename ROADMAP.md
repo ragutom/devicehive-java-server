@@ -1,0 +1,85 @@
+# Roadmap and development backlog
+
+Status: planning foundation; no runtime changes or tests completed. Start with task DH-01. Task IDs are stable project identifiers, not GitHub issue numbers. GitHub Issues was disabled at initial setup; create corresponding issues when enabled and link them here. Do not duplicate tasks.
+ 
+## Task backlog / acceptance criteria
+
+### DH-01 — Baseline build: reproduce the fork on Java 17
+
+Status: planned.
+
+First task. Read AGENTS.md and the project docs. Confirm Git branch, JDK 17 and Maven >=3.8.3; build unchanged source and run available tests. Record actual artifact names, commands, build failures and test results. Resolve blockers only in minimal separately reviewed changes. Acceptance: reproducible documented build or a precise blocker report; source untouched unless approved.
+
+### DH-02 — Make device-facing WebSocket Ping interval configurable
+
+Status: planned.
+
+Depends on baseline build. In frontend SessionMonitor.java, expose the RFC 6455 control Ping schedule through an external property, retaining fork cron 0 0/10 * * * *. Candidate dh.websocket.ping.cron. Preserve Ping/Pong frames and session behavior; do not alter internal proxy keepalives. Test default and overridden interval, invalid config behavior, and real idle connected device capture. Check reverse proxy timeouts. Acceptance: tests and capture demonstrate configuration without rebuild; no API changes.
+
+### DH-03 — Establish native Linux baseline with default profiles
+
+Status: planned.
+
+Depends on baseline build. Build isolated Linux VM deployment without Docker, initially use default Java frontend/backend/auth, PostgreSQL, Redis, Kafka/ZooKeeper and internal proxy. Verify paths, ports, profiles, readiness and service restarts with synthetic data. Document exact packages and service config. Acceptance: all core API/device smoke tests pass; nothing public except test ingress when approved.
+
+### DH-04 — Benchmark resources and tune JVM/service sizing
+
+Status: planned.
+
+Depends on native baseline. Compare Docker baseline and native workload at matched client counts, message rates, runtime and hardware. Measure total guest and per-process RAM/CPU, latency, reconnects, GC, disk, transport traffic. Tune heap, executors and broker/cache settings one at a time; record rollback. Acceptance: repeatable benchmark and demonstrated improvement without regressions; no assumed savings.
+
+### DH-05 — Inventory and remove unused optional services
+
+Status: planned.
+
+Depends on native baseline. Determine use of plugin, external WS proxy, MQTT, Redis replica, monitoring and other deployment-specific components. Test each exclusion independently. Acceptance: minimal validated topology and documented dependencies, no loss of existing device or API functionality.
+
+### DH-06 — Validate direct Kafka Spring profiles and eliminate Node proxy if safe
+
+Status: planned.
+
+Depends on native baseline and optional service inventory. Verify backend rpc-server, frontend/auth rpc-client, bean selection and legacy Kafka topic setup. Test authentication, command/notification delivery, concurrent responses, subscriptions, reconnection and restart. Acceptance: direct mode passes parity and resource tests before the proxy can be removed; retain default profile as rollback.
+
+### DH-07 — Modernize Kafka admin/client and evaluate KRaft
+
+Status: planned.
+
+Depends on direct Kafka validation. Inspect KafkaRpcTopicService ZooKeeper APIs and all broker/client dependencies. Replace legacy admin dependencies, select supported Kafka and compatible clients, test topic lifecycle, transport semantics and upgrade paths. Acceptance: verified KRaft-only topology without ZooKeeper, or documented blocker. Do not conflate direct profiles with KRaft compatibility.
+
+### DH-08 — Audit and modernize dependencies incrementally
+
+Status: planned.
+
+Start inventory after baseline build; security-sensitive work may run ahead of other phases. Generate resolved Maven dependency trees and SBOM; scan direct/transitive Java and any retained Node dependencies. Prioritize unsupported and vulnerable components, especially Spring, Kafka, JDBC, JWT, logging, Redis codec and Swagger assets. Select supported versions with compatibility tests; plan Spring Boot/Jakarta migration separately if necessary. Acceptance: validated lock/version changes, scan reports, risk disposition; no production approval from version numbers alone.
+
+### DH-09 — Harden publicly exposed service and internal trust boundaries
+
+Status: planned.
+
+Before public deployment. Verify ingress TLS/WSS, authentication/authorization and diagnostic endpoint access, CORS/origins, timeouts, limits, forwarded headers, credentials and private listeners; audit logging/actuator and Redis serialization. Use authorized staging tests and redact findings that reveal real infrastructure. Acceptance: documented threat model, verified private ports and authorized API behavior, security scan and risk review.
+
+### DH-10 — Rehearse PostgreSQL migration and JWT continuity
+
+Status: planned.
+
+Depends on native baseline and selected version stack. Inventory deployed schema and Flyway history; restore sanitized copy, preserve effective signing key securely, test migration V3_4_12 and configuration name uniqueness, compare rows/constraints and API behavior. Rehearse rollback including post-cutover writes. Acceptance: repeatable backup/restore, migration and rollback evidence; no production DB changes.
+
+### DH-11 — Package native Linux install/upgrade with systemd
+
+Status: planned.
+
+Depends on validated topology and security/migration gates. Create idempotent installer, external config templates, units, non-root users, readiness, restart limits, upgrade/rollback and backup docs. Preserve existing URL paths. Acceptance: clean test VM installation and rehearsed upgrade/uninstall; no embedded credentials; pinned verified artifacts.
+
+### DH-12 — Run complete device/API regression and release readiness
+
+Status: planned.
+
+Before production cutover. Compare actual deployed 3.5-era API and selected native build with sanitized fixtures and representative firmware devices. Validate auth/JWT, command/notification delivery, subscriptions, reconnect, Ping/Pong, query ordering, data migration, resource and security gates, rollback. Acceptance: owner-approved test matrix and explicit go/no-go; production deployment requires separate approval.
+
+## Release gates
+- Baseline reproducible, actual tests/captures and benchmarks recorded.
+- Supported/risk-reviewed dependency stack and public security review.
+- Confirmed application compatibility and restored-database migration plus rollback.
+- Owner approves production rollout. Do not merge experimental changes to master prematurely.
+
+DH-08 inventory and DH-09 threat model can begin after baseline; security blockers must be resolved before exposing any test or production deployment. DH-07 is optional if KRaft is not yet practical; record a safe supported alternative and its resource cost.
