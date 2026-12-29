@@ -8,6 +8,11 @@
 - Initial GitHub issue creation returned HTTP 410: Issues disabled. Stable task IDs and issue-ready acceptance criteria are in ROADMAP.md; reconcile when Issues is enabled.
 - Next: DH-01 baseline build in VS Code using Java 17/Maven >=3.8.3; do not start later work before reviewing the baseline.
 
+## 2026-12-29 — GitHub issues enabled
+- Created 12 GitHub issues for DH-01 through DH-12; [issue tracker](https://github.com/ragutom/devicehive-java-server/issues).
+- Linked each actual issue number to ROADMAP.md; first task is [DH-01 / #1](https://github.com/ragutom/devicehive-java-server/issues/1). All tasks are unstarted.
+- No source or runtime changes. Pull native-modernization before starting local work.
+
 ## Entry template
 - Date / branch / issue / commit:
 - Changes and decisions:
