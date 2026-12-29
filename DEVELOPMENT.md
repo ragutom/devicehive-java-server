@@ -1,0 +1,41 @@
+# Development and handoff
+
+## Local workflow
+Open the existing cloned repository root in VS Code. Confirm origin points to ragutom/devicehive-java-server and review local changes:
+
+```sh
+git status
+git remote -v
+git fetch origin
+git switch --track origin/native-modernization
+```
+
+If the branch already exists locally: git switch native-modernization; git pull --ff-only. Do not overwrite uncommitted work. Use a clean feature branch for each approved GitHub issue:
+
+```sh
+git switch -c feature/baseline-build
+java -version
+mvn -version
+```
+
+Use JDK 17 and Maven >=3.8.3 (root POM). VS Code Java extension pack and Codex are recommended. Maven needs access to dependency repositories and Swagger UI download sources. No baseline compile performed yet; record toolchain and dependency resolution failures.
+
+```sh
+mvn clean package -DskipTests
+mvn test
+mvn -pl devicehive-frontend -am test
+git diff --check
+git status
+```
+
+Commands are starting points, not known passing commands. Some tests require external services; inspect test configuration, run isolated components where feasible, record skipped/integration tests and why. Packaging with skipped tests is only a build smoke check. Discover actual JAR names/classifiers under target; expected version 4.1.0. Do not silently patch the upstream build to skip checks.
+
+## Native test deployment
+Provision a disposable Linux VM, install compatible PostgreSQL, Redis, Kafka/ZooKeeper and internal Node proxy (default profile); record exact versions and configuration. Use JDK 17 patched distribution, separate non-root units for frontend/backend/auth, external property files, private listeners, and TLS reverse proxy. No production IPs or credentials in committed examples.
+Suggested external config syntax: --spring.config.additional-location=file:/etc/devicehive/frontend.properties (verify actual Boot behavior). Preserve servlet context paths with server.servlet.context-path and Jersey /rest mapping. Validate health/readiness and observed listening sockets. Deployment scripts and service units belong to a later issue.
+
+## Codex prompt — start a task
+Read AGENTS.md, PROJECT.md, ARCHITECTURE.md, ROADMAP.md, DEVELOPMENT.md and relevant docs. Inspect git status and the selected issue. Work only on the selected issue. Report the plan and any ambiguity; implement changes only if requested. Run relevant tests, inspect git diff, update docs/DEVELOPMENT_LOG.md with evidence. Stop before committing, pushing, deploying or starting the next issue unless approved.
+
+## Handoff
+After review, commit only intended files on the feature branch, push, open a pull request into native-modernization, review test evidence, then merge when approved. A ChatGPT session can read committed GitHub content, not local uncommitted files/logs. Provide redacted local failures if needed. Pull with --ff-only before starting another task; keep master stable until a validated release is approved.
