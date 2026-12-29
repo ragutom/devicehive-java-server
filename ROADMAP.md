@@ -1,16 +1,20 @@
 # Roadmap and development backlog
 
-Status: planning foundation; no runtime changes or tests completed. Start with task DH-01. Task IDs are stable project identifiers, not GitHub issue numbers. GitHub Issues was disabled at initial setup; create corresponding issues when enabled and link them here. Do not duplicate tasks.
+Status: planning foundation; no runtime changes or tests completed. Start with task DH-01. Task IDs are stable project identifiers, not GitHub issue numbers. GitHub Issues is enabled; each task links to its corresponding issue. Use issues for discussion and evidence, and avoid duplicating tasks.
  
 ## Task backlog / acceptance criteria
 
 ### DH-01 — Baseline build: reproduce the fork on Java 17
 
-Status: planned.
+GitHub: [#1](https://github.com/ragutom/devicehive-java-server/issues/1).
+
+Status: ready (not started).
 
 First task. Read AGENTS.md and the project docs. Confirm Git branch, JDK 17 and Maven >=3.8.3; build unchanged source and run available tests. Record actual artifact names, commands, build failures and test results. Resolve blockers only in minimal separately reviewed changes. Acceptance: reproducible documented build or a precise blocker report; source untouched unless approved.
 
 ### DH-02 — Make device-facing WebSocket Ping interval configurable
+
+GitHub: [#2](https://github.com/ragutom/devicehive-java-server/issues/2).
 
 Status: planned.
 
@@ -18,11 +22,15 @@ Depends on baseline build. In frontend SessionMonitor.java, expose the RFC 6455 
 
 ### DH-03 — Establish native Linux baseline with default profiles
 
+GitHub: [#3](https://github.com/ragutom/devicehive-java-server/issues/3).
+
 Status: planned.
 
 Depends on baseline build. Build isolated Linux VM deployment without Docker, initially use default Java frontend/backend/auth, PostgreSQL, Redis, Kafka/ZooKeeper and internal proxy. Verify paths, ports, profiles, readiness and service restarts with synthetic data. Document exact packages and service config. Acceptance: all core API/device smoke tests pass; nothing public except test ingress when approved.
 
 ### DH-04 — Benchmark resources and tune JVM/service sizing
+
+GitHub: [#4](https://github.com/ragutom/devicehive-java-server/issues/4).
 
 Status: planned.
 
@@ -30,11 +38,15 @@ Depends on native baseline. Compare Docker baseline and native workload at match
 
 ### DH-05 — Inventory and remove unused optional services
 
+GitHub: [#5](https://github.com/ragutom/devicehive-java-server/issues/5).
+
 Status: planned.
 
 Depends on native baseline. Determine use of plugin, external WS proxy, MQTT, Redis replica, monitoring and other deployment-specific components. Test each exclusion independently. Acceptance: minimal validated topology and documented dependencies, no loss of existing device or API functionality.
 
 ### DH-06 — Validate direct Kafka Spring profiles and eliminate Node proxy if safe
+
+GitHub: [#6](https://github.com/ragutom/devicehive-java-server/issues/6).
 
 Status: planned.
 
@@ -42,11 +54,15 @@ Depends on native baseline and optional service inventory. Verify backend rpc-se
 
 ### DH-07 — Modernize Kafka admin/client and evaluate KRaft
 
+GitHub: [#7](https://github.com/ragutom/devicehive-java-server/issues/7).
+
 Status: planned.
 
 Depends on direct Kafka validation. Inspect KafkaRpcTopicService ZooKeeper APIs and all broker/client dependencies. Replace legacy admin dependencies, select supported Kafka and compatible clients, test topic lifecycle, transport semantics and upgrade paths. Acceptance: verified KRaft-only topology without ZooKeeper, or documented blocker. Do not conflate direct profiles with KRaft compatibility.
 
 ### DH-08 — Audit and modernize dependencies incrementally
+
+GitHub: [#8](https://github.com/ragutom/devicehive-java-server/issues/8).
 
 Status: planned.
 
@@ -54,11 +70,15 @@ Start inventory after baseline build; security-sensitive work may run ahead of o
 
 ### DH-09 — Harden publicly exposed service and internal trust boundaries
 
+GitHub: [#9](https://github.com/ragutom/devicehive-java-server/issues/9).
+
 Status: planned.
 
 Before public deployment. Verify ingress TLS/WSS, authentication/authorization and diagnostic endpoint access, CORS/origins, timeouts, limits, forwarded headers, credentials and private listeners; audit logging/actuator and Redis serialization. Use authorized staging tests and redact findings that reveal real infrastructure. Acceptance: documented threat model, verified private ports and authorized API behavior, security scan and risk review.
 
 ### DH-10 — Rehearse PostgreSQL migration and JWT continuity
+
+GitHub: [#10](https://github.com/ragutom/devicehive-java-server/issues/10).
 
 Status: planned.
 
@@ -66,11 +86,15 @@ Depends on native baseline and selected version stack. Inventory deployed schema
 
 ### DH-11 — Package native Linux install/upgrade with systemd
 
+GitHub: [#11](https://github.com/ragutom/devicehive-java-server/issues/11).
+
 Status: planned.
 
 Depends on validated topology and security/migration gates. Create idempotent installer, external config templates, units, non-root users, readiness, restart limits, upgrade/rollback and backup docs. Preserve existing URL paths. Acceptance: clean test VM installation and rehearsed upgrade/uninstall; no embedded credentials; pinned verified artifacts.
 
 ### DH-12 — Run complete device/API regression and release readiness
+
+GitHub: [#12](https://github.com/ragutom/devicehive-java-server/issues/12).
 
 Status: planned.
 
