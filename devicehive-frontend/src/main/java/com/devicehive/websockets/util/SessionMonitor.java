@@ -59,7 +59,8 @@ public class SessionMonitor {
         }
     }
 
-    @Scheduled(cron = "0 0/10 * * * *") /*PING INTERVAL CRON SPRING (sec,min,hour,day,month,day of week)*/
+    @Scheduled(cron = "#{@environment.getProperty('dh.websocket.ping.cron', '0/30 * * * * *')"
+            + ".replaceFirst('^0$', '-')}")
     public synchronized void ping() {
         try {
             for (WebSocketSession session : sessionMap.values()) {

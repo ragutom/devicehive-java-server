@@ -5,11 +5,11 @@ Existing production deployment uses DeviceHive Docker 3.5-era images and long-li
 
 Repository: https://github.com/ragutom/devicehive-java-server
 Upstream: https://github.com/devicehive/devicehive-java-server
-Starting point: fork master, four commits ahead of upstream v4.0 (8f30cf53c30372886e1893876698fbdd455ea4a6). Root Maven version is 4.1.0 despite release tag v4.0. Preserve existing fork edits: 10-minute Java frontend Ping schedule and plugin Flyway properties.
+Starting point: fork master, four commits ahead of upstream v4.0 (8f30cf53c30372886e1893876698fbdd455ea4a6). Root Maven version is 4.1.0 despite release tag v4.0. The fork had a 10-minute Java frontend Ping schedule and customized plugin Flyway properties. Preserve the plugin Flyway properties.
 
 ## Goals
 1. Reproducible Java 17/Maven build and isolated native Linux baseline.
-2. Externally configurable server-originated WebSocket control Ping interval, preserving current fork default.
+2. Externally configurable server-originated WebSocket control Ping interval with a 30-second default and `0` to disable scheduled Pings.
 3. Measure and reduce resources (total guest/process memory, CPU, disk, connection scaling), not just Docker daemon overhead.
 4. Validate optional components, direct Kafka profiles, and eventually a supported KRaft broker without Node proxy or ZooKeeper where feasible.
 5. Maintain a secure public-facing deployment with supported dependencies and least privilege.

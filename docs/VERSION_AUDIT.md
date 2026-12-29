@@ -27,7 +27,7 @@ Other v4.0 pins: ZooKeeper 3.8.0, Guava 31.1-jre, Apache HTTPClient 4.5.14, Swag
 
 ## Device-facing keepalive
 Both tag versions of [SessionMonitor.java](https://github.com/devicehive/devicehive-java-server/blob/v4.0/devicehive-frontend/src/main/java/com/devicehive/websockets/util/SessionMonitor.java) use cron 0/30 * * * * * and send new PingMessage() to all open registered sessions. The WebSocket handler registers connections and logs received Pong frames; this is RFC 6455 control traffic, observable even with no browser active. The old websocket.ping.timeout database setting was explicitly removed by V3_0_6__configuration_table_update.sql.
-Fork master uses cron 0 0/10 * * * * (10-minute wall-clock schedule). Candidate external property: dh.websocket.ping.cron defaulting to that expression; not implemented yet. A long ping interval is not safe unless intermediary idle timeouts and device reconnect behavior are tested.
+Fork master uses cron `0 0/10 * * * *` (10-minute wall-clock schedule). DH-02 changes the default to every 30 seconds and exposes `dh.websocket.ping.cron` in the frontend. A value of `0` disables scheduled Pings. See the [configuration and staging checks](COMPATIBILITY.md#frontend-websocket-ping-configuration).
 Node ws-proxy WEB_SOCKET_PING_INTERVAL_SEC (PROXY.WEB_SOCKET_PING_INTERVAL_SEC in its older version) is distinct and does not change the Java frontend's Ping schedule.
 
 ## Profiles and infrastructure
