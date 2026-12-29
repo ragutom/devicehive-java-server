@@ -1,0 +1,2 @@
+spring.profiles.active=ws-kafka-proxy-backend
+server.port=8000

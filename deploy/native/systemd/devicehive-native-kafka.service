@@ -1,0 +1,17 @@
+[Unit]
+Description=DeviceHive staging Kafka broker
+Requires=devicehive-native-zookeeper.service
+After=devicehive-native-zookeeper.service
+
+[Service]
+DynamicUser=yes
+StateDirectory=devicehive-native-kafka
+LogsDirectory=devicehive-native-kafka
+Environment=JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+Environment=LOG_DIR=/var/log/devicehive-native-kafka
+ExecStart=/opt/devicehive-native/kafka_2.13-3.9.2/bin/kafka-server-start.sh /etc/devicehive-native/kafka.properties
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+# Apply to a dedicated Redis instance after provisioning its private ACL file.
+bind 127.0.0.1
+port 6379
+protected-mode yes
+dir /var/lib/redis
+aclfile /etc/devicehive-native/redis.acl

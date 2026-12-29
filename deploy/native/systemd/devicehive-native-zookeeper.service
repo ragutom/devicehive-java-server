@@ -1,0 +1,15 @@
+[Unit]
+Description=DeviceHive staging ZooKeeper
+
+[Service]
+DynamicUser=yes
+StateDirectory=devicehive-native-zookeeper
+LogsDirectory=devicehive-native-zookeeper
+Environment=JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+Environment=LOG_DIR=/var/log/devicehive-native-zookeeper
+ExecStart=/opt/devicehive-native/kafka_2.13-3.9.2/bin/zookeeper-server-start.sh /etc/devicehive-native/zookeeper.properties
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

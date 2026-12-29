@@ -1,0 +1,16 @@
+[Unit]
+Description=DeviceHive staging internal WebSocket proxy
+Requires=devicehive-native-kafka.service
+After=devicehive-native-kafka.service
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/devicehive-native/devicehive-ws-proxy-ded0f895dc4702838b0be6d4d6024350ae70b1ca
+Environment=JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+ExecStartPre=/usr/bin/timeout 20s /opt/devicehive-native/kafka_2.13-3.9.2/bin/kafka-broker-api-versions.sh --bootstrap-server 127.0.0.1:9092
+ExecStart=/usr/bin/env PROXY.WEB_SOCKET_SERVER_HOST=127.0.0.1 PROXY.WEB_SOCKET_SERVER_PORT=3000 PROXY.ENABLE_PLUGIN_MANAGER=false FRANZ.KAFKA_HOSTS=127.0.0.1:9092 /opt/devicehive-native/node-v22.24.0-linux-x64/bin/node ./src/proxy.js
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+server.address=127.0.0.1
+server.forward-headers-strategy=framework
+proxy.connect=127.0.0.1:3000
+spring.datasource.url=jdbc:postgresql://127.0.0.1:5432/devicehive
+spring.datasource.username=${DEVICEHIVE_DB_USER}
+spring.datasource.password=${DEVICEHIVE_DB_PASSWORD}
+spring.flyway.table=schema_version
+spring.flyway.baselineOnMigrate=false
+spring.redis.redisson.file=file:/etc/devicehive-native/redisson.yaml

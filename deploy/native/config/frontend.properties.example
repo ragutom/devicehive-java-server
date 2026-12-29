@@ -1,0 +1,4 @@
+spring.profiles.active=ws-kafka-proxy-frontend
+server.port=8080
+server.servlet.context-path=/dh
+spring.jersey.application-path=/rest

@@ -1,0 +1,3 @@
+# Restrict this staging cluster to the local administrator and the application role.
+local   all         postgres                           peer
+host    devicehive  devicehive  127.0.0.1/32            scram-sha-256
