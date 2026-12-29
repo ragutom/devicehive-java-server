@@ -1,0 +1,17 @@
+# Development log
+
+## 2026-12-29 — planning foundation
+- Recorded prior source audit and requirements in repository documentation, on native-modernization branch from fork master.
+- Fork source baseline: upstream v4.0 SHA 8f30cf53c30372886e1893876698fbdd455ea4a6 plus four fork commits; POM 4.1.0, Java 17, Spring Boot 2.7.5.
+- Existing fork modifications: 10-minute Java frontend Ping cron; plugin Flyway table/baseline configuration.
+- Scope: documentation only. No Java/configuration changes, build, tests, runtime benchmarks, dependency scan, migration, or deployment performed.
+- Initial GitHub issue creation returned HTTP 410: Issues disabled. Stable task IDs and issue-ready acceptance criteria are in ROADMAP.md; reconcile when Issues is enabled.
+- Next: DH-01 baseline build in VS Code using Java 17/Maven >=3.8.3; do not start later work before reviewing the baseline.
+
+## Entry template
+- Date / branch / issue / commit:
+- Changes and decisions:
+- Commands and actual results (redacted):
+- Compatibility/security/benchmark evidence:
+- Blockers or skipped tests:
+- Next approved task:
