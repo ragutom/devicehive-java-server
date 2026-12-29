@@ -1,6 +1,6 @@
 # Roadmap and development backlog
 
-Status: planning foundation; no runtime changes or tests completed. Start with task DH-01. Task IDs are stable project identifiers, not GitHub issue numbers. GitHub Issues is enabled; each task links to its corresponding issue. Use issues for discussion and evidence, and avoid duplicating tasks.
+DH-01 is the first task. Task IDs are stable project identifiers, not GitHub issue numbers. GitHub Issues is enabled; each task links to its corresponding issue. Use issues for discussion and evidence, and avoid duplicating tasks.
  
 ## Task backlog / acceptance criteria
 
@@ -8,7 +8,7 @@ Status: planning foundation; no runtime changes or tests completed. Start with t
 
 GitHub: [#1](https://github.com/ragutom/devicehive-java-server/issues/1).
 
-Status: ready (not started).
+Status: baseline package built. Maven test discovery needs review. See the [DH-01 evidence](docs/DEVELOPMENT_LOG.md#2026-12-29--dh-01-baseline-build).
 
 First task. Read AGENTS.md and the project docs. Confirm Git branch, JDK 17 and Maven >=3.8.3; build unchanged source and run available tests. Record actual artifact names, commands, build failures and test results. Resolve blockers only in minimal separately reviewed changes. Acceptance: reproducible documented build or a precise blocker report; source untouched unless approved.
 
