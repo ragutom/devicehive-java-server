@@ -26,7 +26,7 @@ GitHub: [#3](https://github.com/ragutom/devicehive-java-server/issues/3).
 
 Status: planned.
 
-Depends on baseline build; prerequisite design can begin in parallel. Deliver repeatable, idempotent native Linux prerequisite installation, configuration templates, preflight and functional readiness checks on an owner-selected Linux release. Derive exact configuration and compatible versions from checked-out source and tested dependencies, not stale installation docs. Automate JDK, PostgreSQL, Redis, Kafka/ZooKeeper and internal proxy setup, distinguish Maven build-time dependency, keep ports private and secrets external; no destructive database changes. Verify default profiles, service ordering and restart, synthetic device smoke tests, clean installation and safe repeated execution. See issue #3 for detailed acceptance criteria. DH-11 remains final production packaging.
+Depends on baseline build; prerequisite design can begin in parallel. Deliver repeatable, idempotent native Linux prerequisite installation, configuration templates, preflight and functional readiness checks on Ubuntu Server 24.04 LTS (owner-approved; initial amd64 test platform proposed). Derive exact configuration and compatible versions from checked-out source and tested dependencies, not stale installation docs. Automate JDK, PostgreSQL, Redis, Kafka/ZooKeeper and internal proxy setup, distinguish Maven build-time dependency, keep ports private and secrets external; no destructive database changes. Verify default profiles, service ordering and restart, synthetic device smoke tests, clean installation and safe repeated execution. See issue #3 for detailed acceptance criteria. DH-11 remains final production packaging.
 
 ### DH-04 — Benchmark resources and tune JVM/service sizing
 
