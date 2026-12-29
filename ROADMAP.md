@@ -20,13 +20,13 @@ Status: planned.
 
 Depends on baseline build. In frontend SessionMonitor.java, expose the RFC 6455 control Ping schedule through an external property, retaining fork cron 0 0/10 * * * *. Candidate dh.websocket.ping.cron. Preserve Ping/Pong frames and session behavior; do not alter internal proxy keepalives. Test default and overridden interval, invalid config behavior, and real idle connected device capture. Check reverse proxy timeouts. Acceptance: tests and capture demonstrate configuration without rebuild; no API changes.
 
-### DH-03 — Establish native Linux baseline with default profiles
+### DH-03 — Automate prerequisites and establish native Linux baseline with default profiles
 
 GitHub: [#3](https://github.com/ragutom/devicehive-java-server/issues/3).
 
 Status: planned.
 
-Depends on baseline build. Build isolated Linux VM deployment without Docker, initially use default Java frontend/backend/auth, PostgreSQL, Redis, Kafka/ZooKeeper and internal proxy. Verify paths, ports, profiles, readiness and service restarts with synthetic data. Document exact packages and service config. Acceptance: all core API/device smoke tests pass; nothing public except test ingress when approved.
+Depends on baseline build; prerequisite design can begin in parallel. Deliver repeatable, idempotent native Linux prerequisite installation, configuration templates, preflight and functional readiness checks on an owner-selected Linux release. Derive exact configuration and compatible versions from checked-out source and tested dependencies, not stale installation docs. Automate JDK, PostgreSQL, Redis, Kafka/ZooKeeper and internal proxy setup, distinguish Maven build-time dependency, keep ports private and secrets external; no destructive database changes. Verify default profiles, service ordering and restart, synthetic device smoke tests, clean installation and safe repeated execution. See issue #3 for detailed acceptance criteria. DH-11 remains final production packaging.
 
 ### DH-04 — Benchmark resources and tune JVM/service sizing
 
