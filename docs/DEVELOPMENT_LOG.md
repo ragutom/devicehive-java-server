@@ -13,6 +13,10 @@
 - Linked each actual issue number to ROADMAP.md; first task is [DH-01 / #1](https://github.com/ragutom/devicehive-java-server/issues/1). All tasks are unstarted.
 - No source or runtime changes. Pull native-modernization before starting local work.
 
+## 2026-12-29 — native deployment target
+- Owner selected Ubuntu Server 24.04 LTS for DH-03. Initial amd64 VM validation is proposed; no architecture specified by owner.
+- Issue #3, roadmap and development instructions now reflect prerequisite automation and selected OS. Exact dependency versions remain to be validated; no installer or runtime tests yet.
+
 ## Entry template
 - Date / branch / issue / commit:
 - Changes and decisions:
