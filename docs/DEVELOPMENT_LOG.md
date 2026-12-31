@@ -1,5 +1,58 @@
 # Development log
 
+## DH-03 configurable ingress ports
+
+- Added an installer choice for the legacy device listener port and enabled selectable privileged ports for DeviceHive HTTPS/WSS and the client website. Defaults remain 8443, 8444, and 8080 respectively. Validation rejects shared or reserved service ports. The listener, NGINX forwarding headers, and readiness checks use the selected port. Earlier installs with only a saved legacy listener address continue to use 8080.
+- Bash and Node regression tests passed. An isolated Linux test verified DeviceHive HTTPS/WSS on 443, client HTTPS on 9444, and a hostless device handshake on 18080. A read-only WSL plan preserved its saved 8443, 443, and 8080 selections. The updated installer has yet to be applied to staging.
+
+## DH-03 optional hostless legacy device ingress
+
+- On `feature/native-prerequisites`, added a default-off installer prompt for legacy device handshakes without `Host` on TCP 8080. The listener binds to the saved Linux IPv4 address, supplies a fixed authority upstream, and rejects client-supplied `Host`, forwarding headers and requests outside the device WebSocket route. With the option enabled, NGINX uses the Java frontend on loopback port 8081, and the browser TLS listeners explicitly require `Host`. [Installer guide](../deploy/native/README.md#connect-legacy-websocket-devices-on-port-8080)
+- Bash installer regressions and Node relay tests passed. An isolated Linux network test used a selected IPv4 address, the port 8080 listener, generated NGINX configuration and a synthetic frontend. It returned 101 for a hostless upgrade, 400 for a supplied or empty Host, and enforced Host on TLS ports 443 and 8443. The installer readiness probe also observed a hostless 101.
+- Applied the approved change to the WSL staging instance. The Java frontend moved to loopback port 8081. The new listener returned 101 for the captured legacy handshake and 400 for supplied or empty Host. Browser WSS on 8443 and the HTTPS site on 443 passed verification with Host, and both rejected requests without it.
+- Switched the Windows LAN port 8080 forward from loopback 8082 to loopback 8080. Probes through the Windows LAN address returned 101 without Host and 400 with Host. Confirmed the 443 and 8443 forwarding targets. Kept the WSL session open temporarily for a physical device test.
+
+## DH-03 legacy WebSocket gateway on WSL
+
+- On `feature/native-prerequisites`, added `--with-device-ws` to configure a loopback NGINX gateway on port 8082 for legacy devices. The gateway accepts upgrades only at the configured WebSocket path and lets the Windows host forward LAN port 8080 without exposing the Java frontend's REST routes. [WSL device access](../deploy/native/README.md#connect-legacy-websocket-devices-from-a-wsl-host)
+- Bash syntax and installer regressions passed. Applied the gateway to the authorized WSL staging instance. The local gateway returned 101 for a valid WebSocket handshake, 426 for a plain HTTP request to the WebSocket path, and 404 for the REST path.
+- Updated the Windows port 8080 forward to the gateway and configured a device-subnet firewall rule. A probe to the Windows LAN address returned the same 101, 426 and 404 responses. Browser WSS on port 8443 still returned 101 and the HTTPS info endpoint returned 200. A separate physical device has yet to be tested.
+
+## 2026-12-31 — DH-03 source selection and build status
+
+- On `feature/native-prerequisites`, added GitHub HTTPS and local folder sources to the native installer. GitHub builds use an exact commit. Local builds use a saved snapshot of the working files, excluding Git metadata and Maven output. The installer continues to read the original settings format and prints a progress message and log location before each build. [Installation guide](../deploy/native/README.md#install-from-one-command)
+- Bash syntax and installer regressions passed, including a local path with spaces, snapshot reuse on retry, and rejection of a non-GitHub source URL. Read-only plans verified fresh GitHub and local selections and reuse of an older installation's saved source.
+- An isolated local snapshot built with Java 17 and Maven 3.9.11 using offline `clean package` and a copy of the cached dependencies. The build packaged backend, auth, and frontend Boot JARs in 39.850 seconds. Surefire reported zero tests executed. No staging services were changed.
+
+## 2026-12-31 — DH-03 optional client website
+
+- On `feature/native-prerequisites`, added a default-off client website prompt to the native installer. It saves a validated folder name and port, creates a document root under `/var/www/devicehive-client/`, and adds a separate loopback HTTPS server to the managed NGINX configuration. [Client website installation](../deploy/native/README.md#host-a-client-website)
+- Ubuntu WSL passed Bash syntax and installer regression tests for selection, invalid or occupied ports, rendered routes, reruns, and preservation of existing site files and local NGINX edits. A read-only plan printed the chosen URL and directory. An isolated NGINX process passed TLS, HTML and CSS delivery, missing-file handling, and blocked access to IIS configuration and symlinked files.
+- The staging deployment has yet to receive this change. Before moving traffic, test the actual IIS site's published output, routing and DeviceHive API connections on Linux.
+- Added standard HTTPS port 443 for the optional client site, with a conditional systemd drop-in granting NGINX `CAP_NET_BIND_SERVICE`. Bash checks and installer regressions passed. The read-only plan showed the client on 443 alongside DeviceHive on 8443, and an isolated non-root systemd process bound loopback port 443 with that capability.
+
+## 2026-12-30 — DH-03 Admin Console integration
+
+- Added `--with-admin-console` on `feature/native-prerequisites` in the DH-03 worktree. A separate build script verifies and builds the official Admin Panel release source at `c5018726380391dd0c7c04f0de7c86e369ef9c23` using the existing Node 22 runtime, the upstream npm lockfile, and a pinned Dart Sass build dependency. The Console uses same-origin API and auth paths. The bundle excludes the external OAuth scripts and plugin navigation. [Installer options](../deploy/native/README.md#add-the-admin-console)
+- The installer route tests confirmed that `/admin/` can be added without replacing operator-edited NGINX configuration or changing existing API paths. Headless Edge rendered the login form in an isolated static-file fixture. On the owner-approved staging deployment, `/admin/`, `/admin/login`, and their JavaScript and CSS assets passed TLS checks. The DeviceHive login API and authenticated device listing passed through the same origin.
+- A repeat install reused the built static bundle and left the NGINX process running. The Console is served on the existing loopback HTTPS endpoint. The legacy browser dependencies remain subject to security review before public deployment.
+- Integrated the Console into the standard installer with a default-yes prompt and a saved preference. Bash syntax and installer regression tests passed on Ubuntu WSL, covering default selection, opt-out, explicit opt-in after a saved opt-out, and preservation of a previously installed Console. The read-only plan on the existing staging installation showed the Console at `/admin/`. [Installer options](../deploy/native/README.md#add-the-admin-console)
+- Checked the prerequisites for optional plugin management. The Java plugin service defaults to port 8110 and connects to a plugin-enabled proxy on port 3001. The core installer stages three Java services and runs its existing RPC proxy with plugin management disabled. Before enabling the Console's Plugins view, validate the optional service and dedicated proxy on loopback with synthetic plugin registration, authentication and message delivery.
+
+## 2026-12-30 — DH-03 interactive installation
+
+- Added `deploy/native/install.sh` to `feature/native-prerequisites` based on `b2cfc589`. It asks for the source SHA, HTTPS hostname and port, and API prefixes, then confirms the plan before privileged changes. It provisions packages, verifies pinned downloads, builds as a dedicated user, generates staging credentials and a certificate, and starts the managed services on loopback. The saved plan, credentials and data carry through repeat invocations. [Installer instructions](../deploy/native/README.md#install-from-one-command)
+- The Ubuntu WSL build fixture used a checksum-verified portable Temurin 17 JDK and the installer’s signed Maven 3.9.11 distribution. The exact build stage fetched published DH-02 commit `1ef20c0f`, reused verified Kafka/Node/proxy archives, installed the reconciled proxy lockfile, and ran `mvn clean package` successfully. It produced backend, auth, and frontend Boot JARs. Surefire ran six frontend tests with zero failures, errors or skips. The existing JUnit 4 suites remained undiscovered.
+- Ubuntu WSL passed the read-only plan, Bash syntax checks, preflight regression tests, and installer tests for invalid settings, TLS rendering, rerun behavior and preservation of edited files.
+- Resumed the owner-approved Ubuntu 24.04 staging install after the proxy's first Kafka metadata request failed while the broker was starting. Added a bounded readiness retry for the proxy, configured Hibernate's Redisson region factory to use the same authenticated Redis configuration as Spring, and corrected administrator bootstrap to target Flyway's `dh_user` table. PostgreSQL 16.16 applied all 39 migrations through v3.4.12.
+- The resumed install and a repeat invocation both exited successfully. The staging checks passed for authenticated PostgreSQL and Redis access, broker and proxy readiness, generated TLS trust, administrator login, authenticated device listing, the advertised WSS URL, and a WebSocket upgrade. The clean Ubuntu Server VM rehearsal and command/notification round trips remain pending.
+
+## 2026-12-30 — DH-03 upstream package experiments
+
+- The read-only APT simulation found no upgrades for the installed Java 17, PostgreSQL 16, Redis and NGINX packages in the staging VM's cached Noble indexes.
+- A temporary build with signature- and checksum-verified Maven 3.10.3 and Ubuntu JDK 17.0.21.1 packaged the published DH-02 commit `1ef20c0f` successfully. Surefire reported 57 tests, of which seven passed and 50 were skipped, with zero failures or errors. The seven executed tests were the six frontend tests and the plugin registration unit test.
+- In a separate loopback proxy process with the same reconciled npm lockfile, verified Node.js 24.24.0 passed the read-only Kafka topic-list check. Node.js 26.15.1 failed on startup because `buffer-equal-constant-time` reads the `SlowBuffer` API removed in Node.js 25. The temporary proxy port was released, and the installed staging HTTPS info endpoint returned 200. These are candidate results. The installer still pins Maven 3.9.11 and Node.js 22.24.0. [Node.js API removal](https://nodejs.org/api/deprecations.html#dep0030-slowbuffer)
+
 ## 2026-12-29 — DH-03 native prerequisite validation
 
 - Started `feature/native-prerequisites` in a separate worktree from `origin/native-modernization` at `5a1e8bdb24de6cb34ff01afc0d724b15fd3a504e`. Added the read-only preflight and APT plan, signed artifact staging, candidate configuration and systemd units, and infrastructure readiness probes. [DH-03 / issue #3](https://github.com/ragutom/devicehive-java-server/issues/3)

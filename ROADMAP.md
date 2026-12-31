@@ -24,7 +24,7 @@ Depends on baseline build. In frontend SessionMonitor.java, expose the RFC 6455 
 
 GitHub: [#3](https://github.com/ragutom/devicehive-java-server/issues/3).
 
-Status: in progress. Preflight, artifact verification, and the Kafka/ZooKeeper/internal proxy path passed local checks. The clean Ubuntu Server installation and application smoke tests are pending. [Native baseline guide](deploy/native/README.md)
+Status: in progress. The installer completed on an Ubuntu WSL staging instance and passed a repeat run, HTTPS login, authenticated device listing, and WSS upgrade. The clean Ubuntu Server VM rehearsal and command/notification round trips are pending. [Native baseline guide](deploy/native/README.md)
 
 Depends on baseline build; prerequisite design can begin in parallel. Deliver repeatable, idempotent native Linux prerequisite installation, configuration templates, preflight and functional readiness checks on Ubuntu Server 24.04 LTS (owner-approved; initial amd64 test platform proposed). Derive exact configuration and compatible versions from checked-out source and tested dependencies, not stale installation docs. Automate JDK, PostgreSQL, Redis, Kafka/ZooKeeper and internal proxy setup, distinguish Maven build-time dependency, keep ports private and secrets external; no destructive database changes. Verify default profiles, service ordering and restart, synthetic device smoke tests, clean installation and safe repeated execution. See issue #3 for detailed acceptance criteria. DH-11 remains final production packaging.
 

@@ -1,0 +1,13 @@
+[Unit]
+Description=DeviceHive staging PostgreSQL 16
+
+[Service]
+Type=notify
+User=postgres
+Group=postgres
+RuntimeDirectory=devicehive-native-postgresql
+ExecStart=/usr/lib/postgresql/16/bin/postgres -D /var/lib/devicehive-native-postgresql -c config_file=/etc/devicehive-native/postgresql.conf
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

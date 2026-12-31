@@ -1,0 +1,15 @@
+[Unit]
+Description=DeviceHive legacy device WebSocket listener
+Wants=network-online.target
+Requires=devicehive-native-nginx.service
+After=network-online.target devicehive-native-nginx.service
+
+[Service]
+DynamicUser=yes
+EnvironmentFile=/etc/devicehive-native/legacy-device-ws.env
+ExecStart=/opt/devicehive-native/node-v22.24.0-linux-x64/bin/node /opt/devicehive-native/legacy-device-ws.mjs
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=multi-user.target

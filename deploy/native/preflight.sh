@@ -37,7 +37,8 @@ if [[ $virtualization == wsl ]]; then
     printf 'WSL can check the plan. Clean-install acceptance requires a disposable Ubuntu Server VM.\n'
 fi
 
-packages=(openjdk-17-jdk-headless postgresql-16 postgresql-client-16 redis-server redis-tools nginx ca-certificates curl gpgv git xz-utils)
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+source "$script_dir/native-packages.sh"
 missing=0
 printf '\n%-28s %-28s %s\n' Package Installed 'APT candidate'
 for package in "${packages[@]}"; do

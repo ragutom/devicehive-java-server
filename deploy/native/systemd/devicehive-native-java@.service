@@ -1,0 +1,16 @@
+[Unit]
+Description=DeviceHive staging Java service (%i)
+Requires=devicehive-native-postgresql.service devicehive-native-redis.service devicehive-native-ws-proxy.service
+After=devicehive-native-postgresql.service devicehive-native-redis.service devicehive-native-ws-proxy.service
+
+[Service]
+DynamicUser=yes
+LogsDirectory=devicehive-native-%i
+EnvironmentFile=/etc/devicehive-native/runtime.env
+ExecStartPre=/usr/bin/timeout 15s /opt/devicehive-native/node-v22.24.0-linux-x64/bin/node /opt/devicehive-native/proxy-health.mjs
+ExecStart=/usr/lib/jvm/java-17-openjdk-amd64/bin/java -Dserver.log.directory=/var/log/devicehive-native-%i -jar /opt/devicehive-native/boot/%i.jar --spring.config.additional-location=file:/etc/devicehive-native/common.properties,file:/etc/devicehive-native/%i.properties
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

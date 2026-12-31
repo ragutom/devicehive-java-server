@@ -1,0 +1,15 @@
+[Unit]
+Description=DeviceHive loopback HTTPS reverse proxy
+Requires=devicehive-native-java@auth.service devicehive-native-java@frontend.service
+After=devicehive-native-java@auth.service devicehive-native-java@frontend.service
+
+[Service]
+DynamicUser=yes
+RuntimeDirectory=devicehive-native-nginx
+LoadCredential=tls.key:/etc/devicehive-native/tls/localhost.key
+ExecStartPre=/usr/sbin/nginx -t -c /etc/devicehive-native/nginx.conf -g 'pid /run/devicehive-native-nginx/nginx.pid;'
+ExecStart=/usr/sbin/nginx -c /etc/devicehive-native/nginx.conf -g 'daemon off; pid /run/devicehive-native-nginx/nginx.pid;'
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

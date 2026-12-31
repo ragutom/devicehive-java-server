@@ -1,0 +1,11 @@
+[Unit]
+Description=DeviceHive staging Redis
+
+[Service]
+DynamicUser=yes
+StateDirectory=devicehive-native-redis
+ExecStart=/usr/bin/redis-server /etc/devicehive-native/redis.conf
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
