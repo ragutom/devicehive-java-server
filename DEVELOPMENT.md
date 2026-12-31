@@ -18,7 +18,7 @@ java -version
 mvn -version
 ```
 
-Use JDK 17 and Maven >=3.8.3 (root POM). VS Code Java extension pack and Codex are recommended. Maven needs access to dependency repositories and Swagger UI download sources. No baseline compile performed yet; record toolchain and dependency resolution failures.
+Use JDK 17 and Maven >=3.8.3 (root POM). Check `mvn -version` to confirm Maven is using JDK 17, especially if more than one JDK is installed. VS Code Java extension pack and Codex are recommended. Maven needs access to dependency repositories and Swagger UI download sources. See the [development log](docs/DEVELOPMENT_LOG.md) for the DH-01 baseline results.
 
 ```sh
 mvn clean package -DskipTests
