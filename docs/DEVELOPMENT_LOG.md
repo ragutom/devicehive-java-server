@@ -1,5 +1,10 @@
 # Development log
 
+## 2026-12-31 — Modernization branch consolidation
+
+- Integrated DH-01 baseline results, DH-02 configurable frontend WebSocket Ping, and DH-03 native installer work into `native-modernization`. Set up `feature/active-development` for the next approved task.
+- The combined branch passed Bash syntax, installer, preflight, and Node WebSocket relay checks. An isolated offline build with Java 17 and Maven 3.9.11 passed `clean package`. Surefire executed six frontend tests with zero failures, errors, or skips. The clean Ubuntu Server VM rehearsal remains pending.
+
 ## DH-03 configurable ingress ports
 
 - Added an installer choice for the legacy device listener port and enabled selectable privileged ports for DeviceHive HTTPS/WSS and the client website. Defaults remain 8443, 8444, and 8080 respectively. Validation rejects shared or reserved service ports. The listener, NGINX forwarding headers, and readiness checks use the selected port. Earlier installs with only a saved legacy listener address continue to use 8080.
@@ -60,6 +65,14 @@
 - The four DH-01 Boot JARs package PgJDBC 42.3.7. The proxy's untouched lockfile failed `npm ci` because KafkaJS was locked to 2.1.0 while the manifest required `^2.2.4`. The KafkaJS-only lockfile patch passed `npm ci --omit=dev --ignore-scripts`. An npm production dependency audit reported 11 findings, including 1 critical and 7 high.
 - The temporary WSL fixture passed the Kafka 3.9.2 broker API and internal proxy topic-list checks on Temurin 17.0.21.1 and Node 22.24.0. Ports 2181, 9092 and 3000 were loopback-only. Starting the proxy before Kafka was ready proved unreliable. Stopping Kafka and ZooKeeper together left a stale broker registration on the next start. Waiting for broker readiness and stopping proxy, Kafka, then ZooKeeper produced a successful restart with the existing state. The fixture processes stopped after testing.
 - Pending a clean, authorized Ubuntu Server VM for the privileged package and configuration steps, full repeat-install rehearsal, PostgreSQL/Redis authentication, NGINX TLS, Java startup, and synthetic authenticated API smoke tests. No packages were installed on the WSL host, and the application source and Flyway migrations were untouched.
+
+## 2026-12-29 — DH-02 configurable frontend WebSocket Ping
+
+- Changes are local to `feature/websocket-ping-cron`, based on `native-modernization` at `5a1e8bdb24de6cb34ff01afc0d724b15fd3a504e`. The DH-01 documentation is under review in PR #13. [DH-02 / issue #2](https://github.com/ragutom/devicehive-java-server/issues/2)
+- `SessionMonitor` resolves `dh.websocket.ping.cron` at frontend startup. The owner changed the default to `0/30 * * * * *` (every 30 seconds) and selected `0` to disable scheduled Pings. [Frontend configuration](COMPATIBILITY.md#frontend-websocket-ping-configuration)
+- With Temurin 17.0.7 and Maven 3.9.11, `mvn -o clean package` succeeded in all 14 reactor projects after the owner's update. Surefire ran six frontend tests with zero failures, errors, or skips. The tests cover the 30-second default, custom cron, `DH_WEBSOCKET_PING_CRON=0`, invalid startup configuration, and control Ping delivery to open sessions. The existing JUnit 4 suites remained undiscovered.
+- The loopback test used the frontend WebSocket handler on embedded Undertow with a synthetic principal and mocked service dependencies. With `0/2 * * * * *`, the idle JDK client observed two control Pings, and the frontend handler observed two Pongs. The test verified the WebSocket close handshake before shutdown.
+- Representative hardware, a disposable staging deployment, and the effective reverse proxy timeout were unavailable for this run. The checkout contains no NGINX timeout settings to verify. Staging acceptance requires a sanitized idle-device capture through the proxy with the default and custom schedules and with scheduled Pings disabled.
 
 ## 2026-12-29 — planning foundation
 - Recorded prior source audit and requirements in repository documentation, on native-modernization branch from fork master.

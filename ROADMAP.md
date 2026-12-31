@@ -16,9 +16,9 @@ First task. Read AGENTS.md and the project docs. Confirm Git branch, JDK 17 and 
 
 GitHub: [#2](https://github.com/ragutom/devicehive-java-server/issues/2).
 
-Status: planned.
+Status: integrated into `native-modernization` and verified on loopback. Staging verification with representative hardware and the reverse proxy is pending.
 
-Depends on baseline build. In frontend SessionMonitor.java, expose the RFC 6455 control Ping schedule through an external property, retaining fork cron 0 0/10 * * * *. Candidate dh.websocket.ping.cron. Preserve Ping/Pong frames and session behavior; do not alter internal proxy keepalives. Test default and overridden interval, invalid config behavior, and real idle connected device capture. Check reverse proxy timeouts. Acceptance: tests and capture demonstrate configuration without rebuild; no API changes.
+Depends on baseline build. Configure the Java frontend's RFC 6455 control Ping schedule through `dh.websocket.ping.cron`. The owner selected a 30-second default and `0` to disable scheduled Pings. Preserve Ping/Pong frames and session behavior. Test the default, custom cron, disabled schedule, and invalid configuration. Capture frames from a representative idle device and check reverse proxy timeouts. Acceptance requires tests and capture that demonstrate configuration without a rebuild and preservation of the public API.
 
 ### DH-03 — Automate prerequisites and establish native Linux baseline with default profiles
 

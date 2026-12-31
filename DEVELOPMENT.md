@@ -10,10 +10,10 @@ git fetch origin
 git switch --track origin/native-modernization
 ```
 
-If the branch already exists locally: git switch native-modernization; git pull --ff-only. Do not overwrite uncommitted work. Use a clean feature branch for each approved GitHub issue:
+If the branch already exists locally, switch to `native-modernization` and pull with `--ff-only`. This branch holds the synchronized modernization baseline. Use `feature/active-development` for one approved GitHub issue at a time:
 
 ```sh
-git switch -c feature/baseline-build
+git switch --track origin/feature/active-development
 java -version
 mvn -version
 ```
@@ -40,4 +40,4 @@ Suggested external config syntax: --spring.config.additional-location=file:/etc/
 Read AGENTS.md, PROJECT.md, ARCHITECTURE.md, ROADMAP.md, DEVELOPMENT.md and relevant docs. Inspect git status and the selected issue. Work only on the selected issue. Report the plan and any ambiguity; implement changes only if requested. Run relevant tests, inspect git diff, update docs/DEVELOPMENT_LOG.md with evidence. Stop before committing, pushing, deploying or starting the next issue unless approved.
 
 ## Handoff
-After review, commit only intended files on the feature branch, push, open a pull request into native-modernization, review test evidence, then merge when approved. A ChatGPT session can read committed GitHub content, not local uncommitted files/logs. Provide redacted local failures if needed. Pull with --ff-only before starting another task; keep master stable until a validated release is approved.
+After review, commit and push the intended files on `feature/active-development`. Open a pull request into `native-modernization`, review the evidence, and merge when approved. Pull the updated baseline and sync the active branch with it before starting another approved issue. Share redacted evidence and keep `master` stable until a validated release is approved.
